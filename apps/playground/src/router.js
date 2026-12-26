@@ -4,6 +4,8 @@ import Home from './pages/Home.vue';
 import GraphDemo from './pages/GraphDemo.vue';
 import Stress from './pages/Stress.vue';
 import SkinGallery from './pages/SkinGallery.vue';
+import MapDemo from './pages/MapDemo.vue';
+import MapScreen from './pages/MapScreen.vue';
 
 Vue.use(VueRouter);
 
@@ -22,6 +24,22 @@ export default new VueRouter({
     /* 静态异形卡片：/skins 只看异形本身，/skins-framed 是带白色外框的版本 */
     { path: '/skins', name: 'skins', component: SkinGallery },
     { path: '/skins-framed', name: 'skins-framed', component: SkinGallery, props: { framed: true } },
+
+    // 3D 地图：Canvas 2D 软件 3D，多级下钻
+
+    { path: '/map-3d', name: 'map-3d', component: MapDemo },
+
+    // 带数据集参数的多图谱演示路由：/map-3d = 广东省，/map-3d/china = 中国地图
+
+    { path: '/map-3d/china', name: 'map-3d-china', component: MapDemo, props: { dataset: 'china' } },
+
+    // 大数据压测：1000 个柱状图数据点
+
+    { path: '/map-3d/bigdata', name: 'map-3d-bigdata', component: MapDemo, props: { dataset: 'bigdata' } },
+
+    // 数据大屏示例：复刻「广东省数据可视化平台」
+
+    { path: '/map-3d/screen', name: 'map-3d-screen', component: MapScreen },
     // 压测同样分两种模式，路由预设 layoutMode
     { path: '/stress', redirect: '/stress/fixed' },
     { path: '/stress/fixed', name: 'stress-fixed', component: Stress, props: { layoutMode: 'fixed' } },
