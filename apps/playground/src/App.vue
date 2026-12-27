@@ -1,9 +1,8 @@
 <template>
   <div id="app">
-    <!-- key 用 path：/fixed 与 /list 复用同一组件，必须重新挂载让引擎按新模式初始化 -->
-    <router-view v-slot="{ Component }">
-      <component :is="Component" ref="page" :key="$route.path" />
-    </router-view>
+    <!-- key 用 path：/fixed 与 /list 复用同一组件，必须重新挂载让引擎按新模式初始化。
+         注意：vue-router 3.6 的 router-view 不支持 v-slot（会忽略默认插槽，key/ref 都不挂到页面组件上）。 -->
+    <router-view ref="page" :key="$route.path" />
     <!-- 左侧悬浮导航：首页本身已是一屏卡片导航，不再重复显示（其余页面保留） -->
     <floating-dock v-if="$route.path !== '/'" @open-api="openModuleApi" />
     <!-- 径向关系图谱模块的功能 / API 面板：3D 地图模块由 MapDemo 自己的功能 / API 弹窗承接 -->
